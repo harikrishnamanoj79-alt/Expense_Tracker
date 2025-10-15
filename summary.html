@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Summary</title>
+  <link rel="stylesheet" href="css/summary.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+  <div class="nav-container">
+    <div class="nav-left">
+      <span class="logo-text">Smart Expense Tracker</span>
+    </div>
+    <nav class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="summary.html" class="active">Summary</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+  <div class="container">
+
+    <!-- Summary Cards -->
+    <div class="cards">
+      <div class="card total-expense">
+        <div class="card-icon"><i class="fas fa-wallet"></i></div>
+        <div class="card-info">
+          <h3>Total Expense</h3>
+          <p>₹<span id="total">0</span></p>
+        </div>
+      </div>
+      <div class="card total-entries">
+        <div class="card-icon"><i class="fas fa-list"></i></div>
+        <div class="card-info">
+          <h3>Number of Expenses</h3>
+          <p><span id="entry-count">0</span></p>
+        </div>
+      </div>
+      <div class="card avg-expense">
+        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="card-info">
+          <h3>Average Expense</h3>
+          <p>₹<span id="avg">0</span></p>
+        </div>
+      </div>
+      <div class="card highest-expense">
+        <div class="card-icon"><i class="fas fa-arrow-up"></i></div>
+        <div class="card-info">
+          <h3>Highest Expense</h3>
+          <p>₹<span id="highest">0</span></p>
+        </div>
+      </div>
+      <div class="card lowest-expense">
+        <div class="card-icon"><i class="fas fa-arrow-down"></i></div>
+        <div class="card-info">
+          <h3>Lowest Expense</h3>
+          <p>₹<span id="lowest">0</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Chart (smaller size) -->
+    <div class="expense-chart">
+      <h2>Category-wise Expenses</h2>
+      <canvas id="categoryChart" width="300" height="150"></canvas>
+    </div>
+
+    <!-- Category Table -->
+    <div class="table-section">
+      <h2>Category Summary</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Total</th>
+            <th>Count</th>
+            <th>Average</th>
+          </tr>
+        </thead>
+        <tbody id="category-table">
+          <!-- Dynamic rows -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Top Expenses Table -->
+    <div class="table-section">
+      <h2>Top 5 Expenses</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="top-expenses">
+          <!-- Dynamic rows -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/summary.js"></script>
+</body>
+</html>

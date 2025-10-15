@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Expense Tracker</title>
+  <link rel="stylesheet" href="css/index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <span class="logo-text">Smart Expense Tracker</span>
+      </div>
+      <nav class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Dashboard</a></li>
+          <li><a href="summary.html">Summary</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <!-- Dashboard Cards -->
+    <div class="cards">
+      <div class="card total-expense">
+        <div class="card-icon"><i class="fas fa-wallet"></i></div>
+        <div class="card-info">
+          <h3>Total Expense</h3>
+          <p>₹<span id="total">0</span></p>
+        </div>
+      </div>
+      <div class="card total-entries">
+        <div class="card-icon"><i class="fas fa-list"></i></div>
+        <div class="card-info">
+          <h3>Number of Expenses</h3>
+          <p><span id="entry-count">0</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Summary Cards -->
+    <div class="cards category-summary">
+      <div class="card category-card">
+        <div class="card-icon"><i class="fas fa-hamburger"></i></div>
+        <div class="card-info">
+          <h4>Food</h4>
+          <p>₹<span id="food-total">0</span></p>
+        </div>
+      </div>
+      <div class="card category-card">
+        <div class="card-icon"><i class="fas fa-plane"></i></div>
+        <div class="card-info">
+          <h4>Travel</h4>
+          <p>₹<span id="travel-total">0</span></p>
+        </div>
+      </div>
+      <div class="card category-card">
+        <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="card-info">
+          <h4>Shopping</h4>
+          <p>₹<span id="shopping-total">0</span></p>
+        </div>
+      </div>
+      <div class="card category-card">
+        <div class="card-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+        <div class="card-info">
+          <h4>Bills</h4>
+          <p>₹<span id="bills-total">0</span></p>
+        </div>
+      </div>
+      <div class="card category-card">
+        <div class="card-icon"><i class="fas fa-money-bill"></i></div>
+        <div class="card-info">
+          <h4>Other</h4>
+          <p>₹<span id="other-total">0</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expense Form -->
+    <div class="expense-form">
+      <h2>Add New Expense</h2>
+      <div class="form-group">
+        <input type="number" id="amount" placeholder="Amount">
+
+        <select id="category">
+          <option value="">Select Category</option>
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <button id="add-category-btn"><i class="fas fa-plus"></i> Add Category</button>
+        <button id="add-btn"><i class="fas fa-plus"></i> Add Expense</button>
+      </div>
+
+      <div class="filter-search">
+        <select id="filter">
+          <option value="All">All Categories</option>
+        </select>
+        <select id="sort">
+          <option value="latest">Sort: Latest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="asc">Sort: Amount ↑</option>
+          <option value="desc">Sort: Amount ↓</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Expense List -->
+    <div class="expense-list">
+      <h2>Expense History</h2>
+      <ul id="list"></ul>
+    </div>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

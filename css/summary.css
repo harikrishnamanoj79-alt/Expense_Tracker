@@ -1,0 +1,203 @@
+:root {
+  --primary: #6a1a1a; /* Wine Red */
+  --secondary: #f4e1c1; /* Beige */
+  --white: #ffffff;
+  --gray: #f5f5f5;
+  --text-dark: #333;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--gray);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 120px auto 50px;
+  padding: 0 20px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: var(--primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 30px; /* same as index */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 50px;  /* match index */
+  height: 50px;
+}
+
+.logo-text {
+  color: var(--white);
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 24px;  /* match index */
+  letter-spacing: 1px;
+}
+
+.nav-right .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 35px;  /* same as index */
+}
+
+.nav-right .nav-links li a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 10px 15px; /* uniform size */
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.nav-right .nav-links li a:hover {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.nav-right .nav-links li a.active {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+/* ---------- Container ---------- */
+.container {
+  max-width: 1000px;
+  margin: 120px auto 50px;
+  padding: 0 20px;
+}
+
+/* ---------- Cards ---------- */
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.card {
+  flex: 1 1 180px;
+  background: var(--white);
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 5px 15px var(--shadow);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-icon i {
+  font-size: 36px;
+  color: var(--primary);
+}
+
+.card-info h3,
+.card-info h4 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  color: var(--text-dark);
+}
+
+.card-info p {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* ---------- Chart ---------- */
+.expense-chart {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 15px var(--shadow);
+  text-align: center;
+}
+
+.expense-chart canvas {
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ---------- Table Section ---------- */
+.table-section {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 15px var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+table th {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+table tr:hover {
+  background: #f9f9f9;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+  }
+  .nav-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-right .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .nav-right .nav-links li a {
+    width: 100%;
+    text-align: left;
+  }
+}
